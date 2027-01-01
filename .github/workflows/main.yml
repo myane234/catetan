@@ -27,7 +27,11 @@ jobs:
 
       - run: npm ci
       - run: npm run android:sync
-      - run: cd android && ./gradlew assembleDebug
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
